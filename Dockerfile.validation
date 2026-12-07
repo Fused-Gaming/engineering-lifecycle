@@ -1,0 +1,9 @@
+FROM python:3.12-slim-bookworm
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+COPY package.json ./
+COPY planning/backlog.json planning/backlog.json
+COPY scripts/sync-planning.py scripts/validate-local.py scripts/
+COPY .github/ .github/
+USER 65534:65534
+CMD ["python3", "scripts/validate-local.py"]

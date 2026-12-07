@@ -1,0 +1,9 @@
+**
+!package.json
+!planning/
+!planning/backlog.json
+!scripts/
+!scripts/sync-planning.py
+!scripts/validate-local.py
+!.github/
+!.github/**
