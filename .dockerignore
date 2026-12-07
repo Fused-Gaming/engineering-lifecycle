@@ -1,9 +1,16 @@
 **
 !package.json
+!requirements-validation.txt
 !planning/
 !planning/backlog.json
 !scripts/
 !scripts/sync-planning.py
 !scripts/validate-local.py
+!scripts/validate-schemas.py
+!schemas/
+!schemas/**
+!tests/
+!tests/fixtures/
+!tests/fixtures/**
 !.github/
 !.github/**
