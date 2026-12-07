@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "repository": "Fused-Gaming/engineering-lifecycle",
+  "mode": "manual-execution",
+  "sessionProvider": null,
+  "baseCommit": "dc4768fdb7b5d992c45c91cec1c79c5d9e5a213c",
+  "policy": {
+    "maxParallel": 2,
+    "requireApprovedDependencies": true,
+    "requireReview": true,
+    "requirePassingCI": true,
+    "autoMerge": false,
+    "autoPublish": false
+  },
+  "workPackages": [
+    {
+      "id": "ELP-001",
+      "issue": 8,
+      "slot": "legal-governance",
+      "branch": "work/elp-001-licensing",
+      "status": "draft-review",
+      "dependencies": []
+    },
+    {
+      "id": "ELP-002",
+      "issue": 9,
+      "slot": "architecture-specification",
+      "branch": "work/elp-002-lifecycle-model",
+      "status": "draft-review",
+      "dependencies": []
+    },
+    {
+      "id": "ELP-003",
+      "issue": 10,
+      "slot": "schema-engineering",
+      "status": "blocked",
+      "dependencies": [
+        "ELP-002"
+      ]
+    },
+    {
+      "id": "ELP-004",
+      "issue": 11,
+      "slot": "runtime-ci",
+      "status": "blocked",
+      "dependencies": [
+        "ELP-001",
+        "ELP-003"
+      ]
+    }
+  ],
+  "next": "Reconcile actual PR and issue states; do not treat slots as running agent sessions."
+}
