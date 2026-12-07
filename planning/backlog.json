@@ -1,0 +1,622 @@
+{
+  "repository": "Fused-Gaming/engineering-lifecycle",
+  "visibility": "public",
+  "project": "Engineering Lifecycle Protocol",
+  "milestones": [
+    {
+      "title": "v0.1.0 — Foundation & governance",
+      "parent": 2,
+      "children": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "title": "v0.2.0 — Templates & diagram toolchain",
+      "parent": 3,
+      "children": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "title": "v0.3.0 — Validation & traceability engine",
+      "parent": 4,
+      "children": [
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "title": "v0.4.0 — CLI, SDK & project orchestration",
+      "parent": 5,
+      "children": [
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "title": "v0.5.0 — Swarq, MCP & agent interoperability",
+      "parent": 6,
+      "children": [
+        26,
+        27,
+        28,
+        29
+      ]
+    },
+    {
+      "title": "v1.0.0 — Production release & commercial readiness",
+      "parent": 7,
+      "children": [
+        30,
+        31,
+        32,
+        33
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "name": "area:legal",
+      "color": "D4A72C",
+      "description": "area legal"
+    },
+    {
+      "name": "area:spec",
+      "color": "7057FF",
+      "description": "area spec"
+    },
+    {
+      "name": "area:core",
+      "color": "1D76DB",
+      "description": "area core"
+    },
+    {
+      "name": "area:tooling",
+      "color": "0E8A16",
+      "description": "area tooling"
+    },
+    {
+      "name": "area:templates",
+      "color": "5319E7",
+      "description": "area templates"
+    },
+    {
+      "name": "area:design",
+      "color": "C5DEF5",
+      "description": "area design"
+    },
+    {
+      "name": "area:diagrams",
+      "color": "BFDADC",
+      "description": "area diagrams"
+    },
+    {
+      "name": "area:validation",
+      "color": "0052CC",
+      "description": "area validation"
+    },
+    {
+      "name": "area:qa",
+      "color": "FBCA04",
+      "description": "area qa"
+    },
+    {
+      "name": "area:integration",
+      "color": "006B75",
+      "description": "area integration"
+    },
+    {
+      "name": "area:security",
+      "color": "B60205",
+      "description": "area security"
+    },
+    {
+      "name": "area:docs",
+      "color": "0075CA",
+      "description": "area docs"
+    },
+    {
+      "name": "area:release",
+      "color": "0E8A16",
+      "description": "area release"
+    },
+    {
+      "name": "type:epic",
+      "color": "3E4B9E",
+      "description": "type epic"
+    },
+    {
+      "name": "type:task",
+      "color": "D4C5F9",
+      "description": "type task"
+    },
+    {
+      "name": "priority:P0",
+      "color": "B60205",
+      "description": "priority P0"
+    },
+    {
+      "name": "priority:P1",
+      "color": "FBCA04",
+      "description": "priority P1"
+    },
+    {
+      "name": "status:needs-review",
+      "color": "EDEDED",
+      "description": "status needs-review"
+    },
+    {
+      "name": "status:blocked",
+      "color": "D93F0B",
+      "description": "status blocked"
+    },
+    {
+      "name": "gate:release",
+      "color": "0E8A16",
+      "description": "gate release"
+    },
+    {
+      "name": "integration:swarq",
+      "color": "006B75",
+      "description": "integration swarq"
+    }
+  ],
+  "issues": [
+    {
+      "id": "EPIC-01",
+      "number": 2,
+      "title": "[EPIC-01] Foundation & governance",
+      "body": "Target milestone: v0.1.0\n\nVersioned lifecycle model, license review, package scaffold and contribution policy.\n\nParent initialization: #1.\n\nDependencies: None.\n\n## Acceptance criteria\n- [ ] All child issues satisfy acceptance criteria.\n- [ ] Blocking checks pass; owner reviews milestone evidence.\n\nNative milestone and sub-issue relationships will be synchronized when administrative API access is available.",
+      "labels": [
+        "project-manager"
+      ],
+      "plannedLabels": [
+        "type:epic",
+        "priority:P0"
+      ]
+    },
+    {
+      "id": "EPIC-02",
+      "number": 3,
+      "title": "[EPIC-02] Templates & diagram toolchain",
+      "body": "Target milestone: v0.2.0\n\nReusable project initialization and Markdown/diagram templates.\n\nParent initialization: #1.\n\nDependencies: EPIC-01.\n\n## Acceptance criteria\n- [ ] All child issues satisfy acceptance criteria.\n- [ ] Blocking checks pass; owner reviews milestone evidence.\n\nNative milestone and sub-issue relationships will be synchronized when administrative API access is available.",
+      "labels": [
+        "project-manager"
+      ],
+      "plannedLabels": [
+        "type:epic",
+        "priority:P0"
+      ]
+    },
+    {
+      "id": "EPIC-03",
+      "number": 4,
+      "title": "[EPIC-03] Validation & traceability engine",
+      "body": "Target milestone: v0.3.0\n\nDeterministic verification, graph and gate logic.\n\nParent initialization: #1.\n\nDependencies: EPIC-02.\n\n## Acceptance criteria\n- [ ] All child issues satisfy acceptance criteria.\n- [ ] Blocking checks pass; owner reviews milestone evidence.\n\nNative milestone and sub-issue relationships will be synchronized when administrative API access is available.",
+      "labels": [
+        "project-manager"
+      ],
+      "plannedLabels": [
+        "type:epic",
+        "priority:P0"
+      ]
+    },
+    {
+      "id": "EPIC-04",
+      "number": 5,
+      "title": "[EPIC-04] CLI, SDK & project orchestration",
+      "body": "Target milestone: v0.4.0\n\nPortable execution and planning exports.\n\nParent initialization: #1.\n\nDependencies: EPIC-03.\n\n## Acceptance criteria\n- [ ] All child issues satisfy acceptance criteria.\n- [ ] Blocking checks pass; owner reviews milestone evidence.\n\nNative milestone and sub-issue relationships will be synchronized when administrative API access is available.",
+      "labels": [
+        "project-manager"
+      ],
+      "plannedLabels": [
+        "type:epic",
+        "priority:P0"
+      ]
+    },
+    {
+      "id": "EPIC-05",
+      "number": 6,
+      "title": "[EPIC-05] Swarq, MCP & agent interoperability",
+      "body": "Target milestone: v0.5.0\n\nConsume the independent ELP API safely across agent environments.\n\nParent initialization: #1.\n\nDependencies: EPIC-04.\n\n## Acceptance criteria\n- [ ] All child issues satisfy acceptance criteria.\n- [ ] Blocking checks pass; owner reviews milestone evidence.\n\nNative milestone and sub-issue relationships will be synchronized when administrative API access is available.",
+      "labels": [
+        "project-manager"
+      ],
+      "plannedLabels": [
+        "type:epic",
+        "priority:P0"
+      ]
+    },
+    {
+      "id": "EPIC-06",
+      "number": 7,
+      "title": "[EPIC-06] Production release & commercial readiness",
+      "body": "Target milestone: v1.0.0\n\nAudited stable release, distribution and support.\n\nParent initialization: #1.\n\nDependencies: EPIC-05.\n\n## Acceptance criteria\n- [ ] All child issues satisfy acceptance criteria.\n- [ ] Blocking checks pass; owner reviews milestone evidence.\n\nNative milestone and sub-issue relationships will be synchronized when administrative API access is available.",
+      "labels": [
+        "project-manager"
+      ],
+      "plannedLabels": [
+        "type:epic",
+        "priority:P0"
+      ]
+    },
+    {
+      "id": "ELP-001",
+      "number": 8,
+      "title": "[ELP-001] License and first-party integration policy",
+      "body": "Parent epic: #2\nTarget milestone: v0.1.0\n\nDefine unmodified PolyForm terms, commercial permission route, contributor IP policy and Swarq redistribution boundaries.\n\nDependencies: None.\n\n## Acceptance criteria\n- [ ] Legal review recorded\n- [ ] Commercial use and first-party integration distinguished\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "documentation"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:legal",
+        "priority:P0"
+      ]
+    },
+    {
+      "id": "ELP-002",
+      "number": 9,
+      "title": "[ELP-002] Define lifecycle model and artifact taxonomy",
+      "body": "Parent epic: #2\nTarget milestone: v0.1.0\n\nSpecify nine phases, stable IDs, artifact types, readiness levels, applicability and dependency semantics.\n\nDependencies: None.\n\n## Acceptance criteria\n- [ ] Nine phases modeled\n- [ ] Baseline twelve artifacts and exceptions documented\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "documentation"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:spec",
+        "priority:P0"
+      ]
+    },
+    {
+      "id": "ELP-003",
+      "number": 10,
+      "title": "[ELP-003] Create versioned manifest and metadata schemas",
+      "body": "Parent epic: #2\nTarget milestone: v0.1.0\n\nDefine JSON Schema for project manifest, Markdown front matter, contract IDs, ownership and gate evidence.\n\nDependencies: ELP-002.\n\n## Acceptance criteria\n- [ ] Valid and invalid fixtures\n- [ ] Schema versions and migration rules documented\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "back-end"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:core",
+        "priority:P0"
+      ]
+    },
+    {
+      "id": "ELP-004",
+      "number": 11,
+      "title": "[ELP-004] Initialize package, CLI, CI and governance",
+      "body": "Parent epic: #2\nTarget milestone: v0.1.0\n\nSet up TypeScript SDK, ESM exports, CLI entry, reproducible builds, tests, release policy and dependency review.\n\nDependencies: ELP-001, ELP-003.\n\n## Acceptance criteria\n- [ ] Clean install/build/test\n- [ ] Publishing blocked until approval\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "devops"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:tooling",
+        "priority:P0"
+      ]
+    },
+    {
+      "id": "ELP-005",
+      "number": 12,
+      "title": "[ELP-005] Discovery, planning and architecture packs",
+      "body": "Parent epic: #3\nTarget milestone: v0.2.0\n\nProvide vision, scope, requirements, roadmap, risks, C4, infrastructure, network, ADR and environment templates.\n\nDependencies: ELP-003, ELP-004.\n\n## Acceptance criteria\n- [ ] Template pack with required fields\n- [ ] Example complete project\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "documentation"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:templates",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-006",
+      "number": 13,
+      "title": "[ELP-006] UX, accessibility and design contracts",
+      "body": "Parent epic: #3\nTarget milestone: v0.2.0\n\nAdd personas, journeys, sitemap, flows, design tokens, breakpoints, interaction states and accessibility specifications.\n\nDependencies: ELP-003, ELP-004.\n\n## Acceptance criteria\n- [ ] Design contract covers responsive and reduced motion\n- [ ] Journey traceability\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "front-end"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:design",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-007",
+      "number": 14,
+      "title": "[ELP-007] Data, storage, API and state contracts",
+      "body": "Parent epic: #3\nTarget milestone: v0.2.0\n\nAdd ERD, data dictionary, migrations, retention, OpenAPI, events, state transitions, validation and RBAC templates.\n\nDependencies: ELP-003, ELP-004.\n\n## Acceptance criteria\n- [ ] Happy and failure path examples\n- [ ] Machine-readable contract pointers\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "back-end"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:templates",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-008",
+      "number": 15,
+      "title": "[ELP-008] Quality, release and operations packs",
+      "body": "Parent epic: #3\nTarget milestone: v0.2.0\n\nAdd test traceability, security, performance, deployment, rollback, incident, SLO and recovery templates.\n\nDependencies: ELP-003, ELP-004.\n\n## Acceptance criteria\n- [ ] Executable evidence requirements\n- [ ] Release and operational ownership defined\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "devops"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:templates",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-009",
+      "number": 16,
+      "title": "[ELP-009] Diagram registry and renderer adapters",
+      "body": "Parent epic: #3\nTarget milestone: v0.2.0\n\nDefault to Mermaid; support PlantUML, D2, Graphviz and DBML through optional adapters; validate renderer capability and pin versions.\n\nDependencies: ELP-005, ELP-006, ELP-007, ELP-008.\n\n## Acceptance criteria\n- [ ] Offline fixture rendering\n- [ ] Unsupported syntax fails clearly\n- [ ] No copied third-party implementation without license review\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "feat."
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:diagrams",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-010",
+      "number": 17,
+      "title": "[ELP-010] Artifact inventory and dependency graph",
+      "body": "Parent epic: #4\nTarget milestone: v0.3.0\n\nIndex Markdown metadata and structured contracts; reject duplicate IDs, unresolved dependencies and cycles.\n\nDependencies: ELP-003, ELP-009.\n\n## Acceptance criteria\n- [ ] Stable generated inventory\n- [ ] Cycle and missing dependency tests\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "back-end"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:core",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-011",
+      "number": 18,
+      "title": "[ELP-011] Contract validation and evidence integrity",
+      "body": "Parent epic: #4\nTarget milestone: v0.3.0\n\nCheck schemas, links, diagram syntax, references, evidence hashes and freshness; distinguish missing, stale, invalid and not applicable.\n\nDependencies: ELP-010.\n\n## Acceptance criteria\n- [ ] Deterministic diagnostic codes\n- [ ] No inferred pass from absent evidence\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "back-end"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:validation",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-012",
+      "number": 19,
+      "title": "[ELP-012] Readiness gates and exception policy",
+      "body": "Parent epic: #4\nTarget milestone: v0.3.0\n\nImplement blocking versus advisory checks, approvals, explicit waivers with expiry, and reproducible gate reports.\n\nDependencies: ELP-011.\n\n## Acceptance criteria\n- [ ] Fail-closed blocking checks\n- [ ] Waivers audited and scoped\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "back-end"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:validation",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-013",
+      "number": 20,
+      "title": "[ELP-013] Traceability and drift detection",
+      "body": "Parent epic: #4\nTarget milestone: v0.3.0\n\nMap requirements to contracts, issues, code references and test evidence; report orphaned requirements and downstream impact.\n\nDependencies: ELP-010, ELP-011.\n\n## Acceptance criteria\n- [ ] Change impact fixture\n- [ ] Traceability export JSON and Markdown\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "back-end"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:validation",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-014",
+      "number": 21,
+      "title": "[ELP-014] Regression and security harness",
+      "body": "Parent epic: #4\nTarget milestone: v0.3.0\n\nExercise malformed Markdown, path traversal, cycles, large workspaces, untrusted content and offline usage.\n\nDependencies: ELP-011, ELP-012, ELP-013.\n\n## Acceptance criteria\n- [ ] Security and regression suites\n- [ ] Performance baseline recorded\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "devops"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:qa",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-015",
+      "number": 22,
+      "title": "[ELP-015] Production CLI commands",
+      "body": "Parent epic: #5\nTarget milestone: v0.4.0\n\nImplement init, validate, graph, status, report and plan commands with stable machine-readable output, exit codes and dry-run.\n\nDependencies: ELP-012, ELP-013, ELP-014.\n\n## Acceptance criteria\n- [ ] CLI integration tests\n- [ ] No overwrite without explicit opt-in\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "feat."
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:tooling",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-016",
+      "number": 23,
+      "title": "[ELP-016] Public SDK and versioned API",
+      "body": "Parent epic: #5\nTarget milestone: v0.4.0\n\nExpose typed project inventory, validation, gate evaluation, dependency and task planning APIs with no Swarq dependency.\n\nDependencies: ELP-012, ELP-013.\n\n## Acceptance criteria\n- [ ] API contract tests\n- [ ] ESM exports and examples\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "back-end"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:core",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-017",
+      "number": 24,
+      "title": "[ELP-017] GitHub planning adapter",
+      "body": "Parent epic: #5\nTarget milestone: v0.4.0\n\nGenerate milestone, epic, issue, label and native dependency mappings; support dry-run, idempotence and explicit apply.\n\nDependencies: ELP-015, ELP-016.\n\n## Acceptance criteria\n- [ ] Mock API tests\n- [ ] No implicit repo writes\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "devops"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:integration",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-018",
+      "number": 25,
+      "title": "[ELP-018] Project profiles and incremental adoption",
+      "body": "Parent epic: #5\nTarget milestone: v0.4.0\n\nDefine minimal, standard, regulated and enterprise profiles; support existing repos, scoped validation and justified N/A.\n\nDependencies: ELP-015, ELP-016.\n\n## Acceptance criteria\n- [ ] Profile fixtures\n- [ ] Incremental migration guide\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "feat."
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:templates",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-019",
+      "number": 26,
+      "title": "[ELP-019] Swarq integration adapter",
+      "body": "Parent epic: #6\nTarget milestone: v0.5.0\n\nMap validated artifacts and gates to Swarq task readiness, slots, milestones and merge review; avoid circular package dependencies.\n\nDependencies: ELP-016, ELP-017, ELP-018.\n\n## Acceptance criteria\n- [ ] Version compatibility matrix\n- [ ] Integration fixture and no gate bypass\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "feat."
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:integration",
+        "priority:P1",
+        "integration:swarq"
+      ]
+    },
+    {
+      "id": "ELP-020",
+      "number": 27,
+      "title": "[ELP-020] MCP tool server and portable skills",
+      "body": "Parent epic: #6\nTarget milestone: v0.5.0\n\nExpose read-only validation/graph/report by default; authenticated scoped mutation with explicit approval; package agent skill bundles.\n\nDependencies: ELP-015, ELP-016.\n\n## Acceptance criteria\n- [ ] Tool schema tests\n- [ ] Untrusted text treated as data\n- [ ] Offline CLI fallback\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "feat."
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:integration",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-021",
+      "number": 28,
+      "title": "[ELP-021] Agent handoff and performance evidence",
+      "body": "Parent epic: #6\nTarget milestone: v0.5.0\n\nGenerate bounded context packets and measure first-pass acceptance, remediation, evidence coverage and latency without rewarding raw LOC.\n\nDependencies: ELP-019, ELP-020.\n\n## Acceptance criteria\n- [ ] Traceable metrics\n- [ ] No fabricated results\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "back-end"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:integration",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-022",
+      "number": 29,
+      "title": "[ELP-022] End-to-end demonstration projects",
+      "body": "Parent epic: #6\nTarget milestone: v0.5.0\n\nDemonstrate a small web app and multi-tenant full-stack app through all nine phases and parallel task delegation.\n\nDependencies: ELP-019, ELP-020, ELP-021.\n\n## Acceptance criteria\n- [ ] Reproducible fixtures\n- [ ] Gates include failure and recovery scenarios\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "documentation"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:qa",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-023",
+      "number": 30,
+      "title": "[ELP-023] Release hardening and supply-chain integrity",
+      "body": "Parent epic: #7\nTarget milestone: v1.0.0\n\nAdd SBOM, dependency/license scanning, provenance, package tarball review, supported runtimes and security disclosure.\n\nDependencies: ELP-014, ELP-022.\n\n## Acceptance criteria\n- [ ] Audit evidence\n- [ ] No secrets or private fixtures in tarball\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "devops"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:security",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-024",
+      "number": 31,
+      "title": "[ELP-024] Documentation and migration guide",
+      "body": "Parent epic: #7\nTarget milestone: v1.0.0\n\nPublish API reference, CLI examples, lifecycle guide, compatibility and upgrade instructions.\n\nDependencies: ELP-015, ELP-016, ELP-022.\n\n## Acceptance criteria\n- [ ] Docs build and link checks\n- [ ] Examples verified\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "documentation"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:docs",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-025",
+      "number": 32,
+      "title": "[ELP-025] Commercial licensing and distribution approval",
+      "body": "Parent epic: #7\nTarget milestone: v1.0.0\n\nConfirm rights ownership and contributor terms, commercial grant model, npm access and license notices.\n\nDependencies: ELP-001, ELP-023.\n\n## Acceptance criteria\n- [ ] Owner approval\n- [ ] Legal review\n- [ ] No automatic public publish\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "project-manager"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:legal",
+        "priority:P1"
+      ]
+    },
+    {
+      "id": "ELP-026",
+      "number": 33,
+      "title": "[ELP-026] Stable release acceptance and rollout",
+      "body": "Parent epic: #7\nTarget milestone: v1.0.0\n\nRun all release gates, version package, tag and publish only after explicit authorization; verify Swarq integration and rollback.\n\nDependencies: ELP-023, ELP-024, ELP-025.\n\n## Acceptance criteria\n- [ ] All blocking gates pass\n- [ ] Release artifact and rollback evidence\n\n## Evidence\n- [ ] Record actual validation results and relevant artifact/PR links.\n\nDo not bypass blocking gates.",
+      "labels": [
+        "devops"
+      ],
+      "plannedLabels": [
+        "type:task",
+        "area:release",
+        "priority:P1",
+        "gate:release"
+      ]
+    }
+  ]
+}
