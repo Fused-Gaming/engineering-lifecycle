@@ -3,14 +3,15 @@
   "repository": "Fused-Gaming/engineering-lifecycle",
   "mode": "manual-execution",
   "sessionProvider": null,
-  "baseCommit": "dc4768fdb7b5d992c45c91cec1c79c5d9e5a213c",
+  "baseCommit": "6a6857d7e1c77aa341b66e7b0e6d3c92c8c81fba",
   "policy": {
     "maxParallel": 2,
     "requireApprovedDependencies": true,
     "requireReview": true,
-    "requirePassingCI": true,
     "autoMerge": false,
-    "autoPublish": false
+    "autoPublish": false,
+    "requirePassingLocalValidation": true,
+    "requireDockerVerification": true
   },
   "workPackages": [
     {
