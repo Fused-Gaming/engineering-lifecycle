@@ -13,8 +13,9 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "python3 scripts/validate-local.py",
+    "test": "python3 scripts/validate-local.py && python3 scripts/validate-schemas.py",
     "test:planning": "python3 scripts/sync-planning.py",
-    "test:docker": "docker build --pull -t elp-validation:local -f Dockerfile.validation . && docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges elp-validation:local"
+    "test:docker": "docker build --pull -t elp-validation:local -f Dockerfile.validation . && docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges elp-validation:local",
+    "test:schemas": "python3 scripts/validate-schemas.py"
   }
 }

@@ -1,0 +1,820 @@
+[
+  {
+    "name": "project",
+    "valid": true,
+    "record": {
+      "kind": "project",
+      "schemaVersion": "0.1.0",
+      "projectId": "example-app",
+      "name": "Example",
+      "version": "0.1.0",
+      "operatesLiveService": false,
+      "profile": {
+        "name": "standard",
+        "version": "0.1.0",
+        "requiredArtifactTypes": [
+          "REQ",
+          "PLAN",
+          "ARCH",
+          "INFRA",
+          "UX",
+          "DESIGN",
+          "DATA",
+          "STATE",
+          "API",
+          "TASK",
+          "VERIFY",
+          "RELEASE"
+        ],
+        "requiredGates": [
+          "foundation"
+        ],
+        "overrides": []
+      },
+      "artifacts": [
+        {
+          "id": "REQ-001",
+          "path": "docs/requirements.md"
+        }
+      ],
+      "evidencePaths": [
+        "evidence/test.json"
+      ],
+      "exceptions": []
+    }
+  },
+  {
+    "name": "artifact",
+    "valid": true,
+    "record": {
+      "kind": "artifact",
+      "schemaVersion": "0.1.0",
+      "id": "REQ-001",
+      "type": "REQ",
+      "phase": "discovery",
+      "version": "0.1.0",
+      "title": "Login requirements",
+      "owner": "product",
+      "path": "docs/requirements.md",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "applicability": "applicable",
+      "state": "approved",
+      "relationships": [],
+      "checks": [
+        {
+          "id": "REQ-TEST",
+          "description": "Review requirements",
+          "blocking": true
+        }
+      ],
+      "approval": {
+        "reviewer": "reviewer",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision": "approved",
+        "recordedAt": "2026-12-07T08:00:00Z",
+        "evidenceIds": [
+          "EV-001"
+        ]
+      }
+    }
+  },
+  {
+    "name": "local docker evidence",
+    "valid": true,
+    "record": {
+      "kind": "evidence",
+      "schemaVersion": "0.1.0",
+      "id": "EV-001",
+      "artifactId": "REQ-001",
+      "checkId": "REQ-TEST",
+      "artifactRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "pass",
+      "recordedAt": "2026-12-07T08:00:00Z",
+      "provider": "local-docker",
+      "command": "npm test",
+      "exitCode": 0,
+      "logPath": "evidence/test.log",
+      "logSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "name": "missing evidence",
+    "valid": true,
+    "record": {
+      "kind": "evidence",
+      "schemaVersion": "0.1.0",
+      "id": "EV-001",
+      "artifactId": "REQ-001",
+      "checkId": "REQ-TEST",
+      "artifactRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "missing"
+    }
+  },
+  {
+    "name": "wrong schema version",
+    "valid": false,
+    "record": {
+      "kind": "project",
+      "schemaVersion": "0.2.0",
+      "projectId": "example-app",
+      "name": "Example",
+      "version": "0.1.0",
+      "operatesLiveService": false,
+      "profile": {
+        "name": "standard",
+        "version": "0.1.0",
+        "requiredArtifactTypes": [
+          "REQ",
+          "PLAN",
+          "ARCH",
+          "INFRA",
+          "UX",
+          "DESIGN",
+          "DATA",
+          "STATE",
+          "API",
+          "TASK",
+          "VERIFY",
+          "RELEASE"
+        ],
+        "requiredGates": [
+          "foundation"
+        ],
+        "overrides": []
+      },
+      "artifacts": [
+        {
+          "id": "REQ-001",
+          "path": "docs/requirements.md"
+        }
+      ],
+      "evidencePaths": [
+        "evidence/test.json"
+      ],
+      "exceptions": []
+    }
+  },
+  {
+    "name": "live service no OPS",
+    "valid": false,
+    "record": {
+      "kind": "project",
+      "schemaVersion": "0.1.0",
+      "projectId": "example-app",
+      "name": "Example",
+      "version": "0.1.0",
+      "operatesLiveService": true,
+      "profile": {
+        "name": "standard",
+        "version": "0.1.0",
+        "requiredArtifactTypes": [
+          "REQ",
+          "PLAN",
+          "ARCH",
+          "INFRA",
+          "UX",
+          "DESIGN",
+          "DATA",
+          "STATE",
+          "API",
+          "TASK",
+          "VERIFY",
+          "RELEASE"
+        ],
+        "requiredGates": [
+          "foundation"
+        ],
+        "overrides": []
+      },
+      "artifacts": [
+        {
+          "id": "REQ-001",
+          "path": "docs/requirements.md"
+        }
+      ],
+      "evidencePaths": [
+        "evidence/test.json"
+      ],
+      "exceptions": []
+    }
+  },
+  {
+    "name": "live service OPS",
+    "valid": true,
+    "record": {
+      "kind": "project",
+      "schemaVersion": "0.1.0",
+      "projectId": "example-app",
+      "name": "Example",
+      "version": "0.1.0",
+      "operatesLiveService": true,
+      "profile": {
+        "name": "standard",
+        "version": "0.1.0",
+        "requiredArtifactTypes": [
+          "REQ",
+          "PLAN",
+          "ARCH",
+          "INFRA",
+          "UX",
+          "DESIGN",
+          "DATA",
+          "STATE",
+          "API",
+          "TASK",
+          "VERIFY",
+          "RELEASE",
+          "OPS"
+        ],
+        "requiredGates": [
+          "foundation"
+        ],
+        "overrides": []
+      },
+      "artifacts": [
+        {
+          "id": "REQ-001",
+          "path": "docs/requirements.md"
+        }
+      ],
+      "evidencePaths": [
+        "evidence/test.json"
+      ],
+      "exceptions": []
+    }
+  },
+  {
+    "name": "unsafe relative path",
+    "valid": false,
+    "record": {
+      "kind": "artifact",
+      "schemaVersion": "0.1.0",
+      "id": "REQ-001",
+      "type": "REQ",
+      "phase": "discovery",
+      "version": "0.1.0",
+      "title": "Login requirements",
+      "owner": "product",
+      "path": "docs/../secret",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "applicability": "applicable",
+      "state": "approved",
+      "relationships": [],
+      "checks": [
+        {
+          "id": "REQ-TEST",
+          "description": "Review requirements",
+          "blocking": true
+        }
+      ],
+      "approval": {
+        "reviewer": "reviewer",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision": "approved",
+        "recordedAt": "2026-12-07T08:00:00Z",
+        "evidenceIds": [
+          "EV-001"
+        ]
+      }
+    }
+  },
+  {
+    "name": "absolute path",
+    "valid": false,
+    "record": {
+      "kind": "artifact",
+      "schemaVersion": "0.1.0",
+      "id": "REQ-001",
+      "type": "REQ",
+      "phase": "discovery",
+      "version": "0.1.0",
+      "title": "Login requirements",
+      "owner": "product",
+      "path": "/etc/passwd",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "applicability": "applicable",
+      "state": "approved",
+      "relationships": [],
+      "checks": [
+        {
+          "id": "REQ-TEST",
+          "description": "Review requirements",
+          "blocking": true
+        }
+      ],
+      "approval": {
+        "reviewer": "reviewer",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision": "approved",
+        "recordedAt": "2026-12-07T08:00:00Z",
+        "evidenceIds": [
+          "EV-001"
+        ]
+      }
+    }
+  },
+  {
+    "name": "prefix mismatch",
+    "valid": false,
+    "record": {
+      "kind": "artifact",
+      "schemaVersion": "0.1.0",
+      "id": "API-001",
+      "type": "REQ",
+      "phase": "discovery",
+      "version": "0.1.0",
+      "title": "Login requirements",
+      "owner": "product",
+      "path": "docs/requirements.md",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "applicability": "applicable",
+      "state": "approved",
+      "relationships": [],
+      "checks": [
+        {
+          "id": "REQ-TEST",
+          "description": "Review requirements",
+          "blocking": true
+        }
+      ],
+      "approval": {
+        "reviewer": "reviewer",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision": "approved",
+        "recordedAt": "2026-12-07T08:00:00Z",
+        "evidenceIds": [
+          "EV-001"
+        ]
+      }
+    }
+  },
+  {
+    "name": "phase mismatch",
+    "valid": false,
+    "record": {
+      "kind": "artifact",
+      "schemaVersion": "0.1.0",
+      "id": "REQ-001",
+      "type": "REQ",
+      "phase": "engineering",
+      "version": "0.1.0",
+      "title": "Login requirements",
+      "owner": "product",
+      "path": "docs/requirements.md",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "applicability": "applicable",
+      "state": "approved",
+      "relationships": [],
+      "checks": [
+        {
+          "id": "REQ-TEST",
+          "description": "Review requirements",
+          "blocking": true
+        }
+      ],
+      "approval": {
+        "reviewer": "reviewer",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision": "approved",
+        "recordedAt": "2026-12-07T08:00:00Z",
+        "evidenceIds": [
+          "EV-001"
+        ]
+      }
+    }
+  },
+  {
+    "name": "zero sequence",
+    "valid": false,
+    "record": {
+      "kind": "artifact",
+      "schemaVersion": "0.1.0",
+      "id": "REQ-000",
+      "type": "REQ",
+      "phase": "discovery",
+      "version": "0.1.0",
+      "title": "Login requirements",
+      "owner": "product",
+      "path": "docs/requirements.md",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "applicability": "applicable",
+      "state": "approved",
+      "relationships": [],
+      "checks": [
+        {
+          "id": "REQ-TEST",
+          "description": "Review requirements",
+          "blocking": true
+        }
+      ],
+      "approval": {
+        "reviewer": "reviewer",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision": "approved",
+        "recordedAt": "2026-12-07T08:00:00Z",
+        "evidenceIds": [
+          "EV-001"
+        ]
+      }
+    }
+  },
+  {
+    "name": "approval absent",
+    "valid": false,
+    "record": {
+      "kind": "artifact",
+      "schemaVersion": "0.1.0",
+      "id": "REQ-001",
+      "type": "REQ",
+      "phase": "discovery",
+      "version": "0.1.0",
+      "title": "Login requirements",
+      "owner": "product",
+      "path": "docs/requirements.md",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "applicability": "applicable",
+      "state": "approved",
+      "relationships": [],
+      "checks": [
+        {
+          "id": "REQ-TEST",
+          "description": "Review requirements",
+          "blocking": true
+        }
+      ]
+    }
+  },
+  {
+    "name": "approval rejected",
+    "valid": false,
+    "record": {
+      "kind": "artifact",
+      "schemaVersion": "0.1.0",
+      "id": "REQ-001",
+      "type": "REQ",
+      "phase": "discovery",
+      "version": "0.1.0",
+      "title": "Login requirements",
+      "owner": "product",
+      "path": "docs/requirements.md",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "applicability": "applicable",
+      "state": "approved",
+      "relationships": [],
+      "checks": [
+        {
+          "id": "REQ-TEST",
+          "description": "Review requirements",
+          "blocking": true
+        }
+      ],
+      "approval": {
+        "reviewer": "reviewer",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision": "rejected",
+        "recordedAt": "2026-12-07T08:00:00Z",
+        "evidenceIds": [
+          "EV-001"
+        ]
+      }
+    }
+  },
+  {
+    "name": "invalid timestamp",
+    "valid": false,
+    "record": {
+      "kind": "artifact",
+      "schemaVersion": "0.1.0",
+      "id": "REQ-001",
+      "type": "REQ",
+      "phase": "discovery",
+      "version": "0.1.0",
+      "title": "Login requirements",
+      "owner": "product",
+      "path": "docs/requirements.md",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "applicability": "applicable",
+      "state": "approved",
+      "relationships": [],
+      "checks": [
+        {
+          "id": "REQ-TEST",
+          "description": "Review requirements",
+          "blocking": true
+        }
+      ],
+      "approval": {
+        "reviewer": "reviewer",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision": "approved",
+        "recordedAt": "2026-02-30T00:00:00Z",
+        "evidenceIds": [
+          "EV-001"
+        ]
+      }
+    }
+  },
+  {
+    "name": "external dependency unpinned",
+    "valid": false,
+    "record": {
+      "kind": "artifact",
+      "schemaVersion": "0.1.0",
+      "id": "REQ-001",
+      "type": "REQ",
+      "phase": "discovery",
+      "version": "0.1.0",
+      "title": "Login requirements",
+      "owner": "product",
+      "path": "docs/requirements.md",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "applicability": "applicable",
+      "state": "approved",
+      "relationships": [
+        {
+          "type": "requires",
+          "target": "REQ-003",
+          "projectId": "other-app"
+        }
+      ],
+      "checks": [
+        {
+          "id": "REQ-TEST",
+          "description": "Review requirements",
+          "blocking": true
+        }
+      ],
+      "approval": {
+        "reviewer": "reviewer",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision": "approved",
+        "recordedAt": "2026-12-07T08:00:00Z",
+        "evidenceIds": [
+          "EV-001"
+        ]
+      }
+    }
+  },
+  {
+    "name": "external dependency pinned",
+    "valid": true,
+    "record": {
+      "kind": "artifact",
+      "schemaVersion": "0.1.0",
+      "id": "REQ-001",
+      "type": "REQ",
+      "phase": "discovery",
+      "version": "0.1.0",
+      "title": "Login requirements",
+      "owner": "product",
+      "path": "docs/requirements.md",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "applicability": "applicable",
+      "state": "approved",
+      "relationships": [
+        {
+          "type": "requires",
+          "target": "REQ-003",
+          "projectId": "other-app",
+          "version": "0.1.0"
+        }
+      ],
+      "checks": [
+        {
+          "id": "REQ-TEST",
+          "description": "Review requirements",
+          "blocking": true
+        }
+      ],
+      "approval": {
+        "reviewer": "reviewer",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision": "approved",
+        "recordedAt": "2026-12-07T08:00:00Z",
+        "evidenceIds": [
+          "EV-001"
+        ]
+      }
+    }
+  },
+  {
+    "name": "not applicable lacks exception",
+    "valid": false,
+    "record": {
+      "kind": "artifact",
+      "schemaVersion": "0.1.0",
+      "id": "REQ-001",
+      "type": "REQ",
+      "phase": "discovery",
+      "version": "0.1.0",
+      "title": "Login requirements",
+      "owner": "product",
+      "path": "docs/requirements.md",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "applicability": "not-applicable",
+      "state": "approved",
+      "relationships": [],
+      "checks": [
+        {
+          "id": "REQ-TEST",
+          "description": "Review requirements",
+          "blocking": true
+        }
+      ],
+      "approval": {
+        "reviewer": "reviewer",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision": "approved",
+        "recordedAt": "2026-12-07T08:00:00Z",
+        "evidenceIds": [
+          "EV-001"
+        ]
+      }
+    }
+  },
+  {
+    "name": "not applicable with exception",
+    "valid": true,
+    "record": {
+      "kind": "artifact",
+      "schemaVersion": "0.1.0",
+      "id": "REQ-001",
+      "type": "REQ",
+      "phase": "discovery",
+      "version": "0.1.0",
+      "title": "Login requirements",
+      "owner": "product",
+      "path": "docs/requirements.md",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "applicability": "not-applicable",
+      "state": "approved",
+      "relationships": [],
+      "checks": [
+        {
+          "id": "REQ-TEST",
+          "description": "Review requirements",
+          "blocking": true
+        }
+      ],
+      "approval": {
+        "reviewer": "reviewer",
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "decision": "approved",
+        "recordedAt": "2026-12-07T08:00:00Z",
+        "evidenceIds": [
+          "EV-001"
+        ]
+      },
+      "exceptionId": "EX-001"
+    }
+  },
+  {
+    "name": "pass without log",
+    "valid": false,
+    "record": {
+      "kind": "evidence",
+      "schemaVersion": "0.1.0",
+      "id": "EV-001",
+      "artifactId": "REQ-001",
+      "checkId": "REQ-TEST",
+      "artifactRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "pass",
+      "recordedAt": "2026-12-07T08:00:00Z",
+      "provider": "local-docker",
+      "command": "npm test",
+      "exitCode": 0,
+      "logPath": "evidence/test.log"
+    }
+  },
+  {
+    "name": "pass nonzero exit",
+    "valid": false,
+    "record": {
+      "kind": "evidence",
+      "schemaVersion": "0.1.0",
+      "id": "EV-001",
+      "artifactId": "REQ-001",
+      "checkId": "REQ-TEST",
+      "artifactRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "pass",
+      "recordedAt": "2026-12-07T08:00:00Z",
+      "provider": "local-docker",
+      "command": "npm test",
+      "exitCode": 1,
+      "logPath": "evidence/test.log",
+      "logSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "name": "pass absent command",
+    "valid": false,
+    "record": {
+      "kind": "evidence",
+      "schemaVersion": "0.1.0",
+      "id": "EV-001",
+      "artifactId": "REQ-001",
+      "checkId": "REQ-TEST",
+      "artifactRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "pass",
+      "recordedAt": "2026-12-07T08:00:00Z",
+      "provider": "local-docker",
+      "exitCode": 0,
+      "logPath": "evidence/test.log",
+      "logSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "name": "actions provider rejected",
+    "valid": false,
+    "record": {
+      "kind": "evidence",
+      "schemaVersion": "0.1.0",
+      "id": "EV-001",
+      "artifactId": "REQ-001",
+      "checkId": "REQ-TEST",
+      "artifactRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "pass",
+      "recordedAt": "2026-12-07T08:00:00Z",
+      "provider": "github-actions",
+      "command": "npm test",
+      "exitCode": 0,
+      "logPath": "evidence/test.log",
+      "logSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "name": "unexpected property",
+    "valid": false,
+    "record": {
+      "kind": "evidence",
+      "schemaVersion": "0.1.0",
+      "id": "EV-001",
+      "artifactId": "REQ-001",
+      "checkId": "REQ-TEST",
+      "artifactRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "pass",
+      "recordedAt": "2026-12-07T08:00:00Z",
+      "provider": "local-docker",
+      "command": "npm test",
+      "exitCode": 0,
+      "logPath": "evidence/test.log",
+      "logSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "fabricated": true
+    }
+  },
+  {
+    "name": "invalid hash",
+    "valid": false,
+    "record": {
+      "kind": "evidence",
+      "schemaVersion": "0.1.0",
+      "id": "EV-001",
+      "artifactId": "REQ-001",
+      "checkId": "REQ-TEST",
+      "artifactRevision": "not-a-hash",
+      "status": "pass",
+      "recordedAt": "2026-12-07T08:00:00Z",
+      "provider": "local-docker",
+      "command": "npm test",
+      "exitCode": 0,
+      "logPath": "evidence/test.log",
+      "logSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "name": "not applicable evidence lacks exception",
+    "valid": false,
+    "record": {
+      "kind": "evidence",
+      "schemaVersion": "0.1.0",
+      "id": "EV-001",
+      "artifactId": "REQ-001",
+      "checkId": "REQ-TEST",
+      "artifactRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "not-applicable",
+      "recordedAt": "2026-12-07T08:00:00Z",
+      "provider": "local-docker",
+      "command": "npm test",
+      "exitCode": 0,
+      "logPath": "evidence/test.log",
+      "logSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  },
+  {
+    "name": "manual review evidence",
+    "valid": true,
+    "record": {
+      "kind": "evidence",
+      "schemaVersion": "0.1.0",
+      "id": "EV-001",
+      "artifactId": "REQ-001",
+      "checkId": "REQ-TEST",
+      "artifactRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": "pass",
+      "recordedAt": "2026-12-07T08:00:00Z",
+      "provider": "manual-review",
+      "logPath": "evidence/test.log",
+      "logSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  }
+]

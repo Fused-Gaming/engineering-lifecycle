@@ -1,0 +1,921 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Fused-Gaming/engineering-lifecycle/schemas/0.1.0/elp.schema.json",
+  "title": "ELP record envelope v0.1.0",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/project"
+    },
+    {
+      "$ref": "#/$defs/artifact"
+    },
+    {
+      "$ref": "#/$defs/evidence"
+    }
+  ],
+  "$defs": {
+    "artifactId": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*-0*[1-9][0-9]*$"
+    },
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "relativePath": {
+      "type": "string",
+      "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "artifactRef": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/artifactId"
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        }
+      },
+      "required": [
+        "id",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "relation": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "requires",
+            "relates-to",
+            "verifies",
+            "supersedes"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/artifactId"
+        },
+        "projectId": {
+          "$ref": "#/$defs/projectId"
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        }
+      },
+      "required": [
+        "type",
+        "target"
+      ],
+      "additionalProperties": false,
+      "dependentRequired": {
+        "projectId": [
+          "version"
+        ],
+        "version": [
+          "projectId"
+        ]
+      }
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blocking": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "blocking"
+      ],
+      "additionalProperties": false
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "$ref": "#/$defs/sha256"
+        },
+        "decision": {
+          "enum": [
+            "approved",
+            "rejected"
+          ]
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidenceIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "reviewer",
+        "revision",
+        "decision",
+        "recordedAt",
+        "evidenceIds"
+      ],
+      "additionalProperties": false
+    },
+    "exception": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifactId": {
+          "$ref": "#/$defs/artifactId"
+        },
+        "checkId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "risk": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approver": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "compensatingControls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "artifactId",
+        "checkId",
+        "reason",
+        "risk",
+        "approver",
+        "expiresAt",
+        "compensatingControls"
+      ],
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "enum": [
+            "minimal",
+            "standard",
+            "regulated",
+            "enterprise"
+          ]
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "requiredArtifactTypes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "REQ",
+              "PLAN",
+              "ARCH",
+              "INFRA",
+              "UX",
+              "DESIGN",
+              "DATA",
+              "STATE",
+              "API",
+              "TASK",
+              "VERIFY",
+              "RELEASE",
+              "OPS"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "requiredGates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exception"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "requiredArtifactTypes",
+        "requiredGates",
+        "overrides"
+      ],
+      "additionalProperties": false
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "project"
+        },
+        "schemaVersion": {
+          "const": "0.1.0"
+        },
+        "projectId": {
+          "$ref": "#/$defs/projectId"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "operatesLiveService": {
+          "type": "boolean"
+        },
+        "profile": {
+          "$ref": "#/$defs/profile"
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifactRef"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "evidencePaths": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relativePath"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exception"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "schemaVersion",
+        "projectId",
+        "name",
+        "version",
+        "operatesLiveService",
+        "profile",
+        "artifacts",
+        "evidencePaths",
+        "exceptions"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operatesLiveService": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "profile": {
+                "properties": {
+                  "requiredArtifactTypes": {
+                    "contains": {
+                      "const": "OPS"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "artifact"
+        },
+        "schemaVersion": {
+          "const": "0.1.0"
+        },
+        "id": {
+          "$ref": "#/$defs/artifactId"
+        },
+        "type": {
+          "enum": [
+            "REQ",
+            "PLAN",
+            "ARCH",
+            "INFRA",
+            "UX",
+            "DESIGN",
+            "DATA",
+            "STATE",
+            "API",
+            "TASK",
+            "VERIFY",
+            "RELEASE",
+            "OPS"
+          ]
+        },
+        "phase": {
+          "enum": [
+            "discovery",
+            "planning",
+            "architecture",
+            "experience",
+            "engineering",
+            "implementation",
+            "verification",
+            "release",
+            "operations"
+          ]
+        },
+        "version": {
+          "$ref": "#/$defs/version"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "revision": {
+          "$ref": "#/$defs/sha256"
+        },
+        "applicability": {
+          "enum": [
+            "applicable",
+            "not-applicable"
+          ]
+        },
+        "state": {
+          "enum": [
+            "draft",
+            "in-review",
+            "approved",
+            "superseded",
+            "retired"
+          ]
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/check"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "approval": {
+          "$ref": "#/$defs/approval"
+        },
+        "exceptionId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "schemaVersion",
+        "id",
+        "type",
+        "phase",
+        "version",
+        "title",
+        "owner",
+        "path",
+        "revision",
+        "applicability",
+        "state",
+        "relationships",
+        "checks"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "REQ"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^REQ-0*[1-9][0-9]*$"
+              },
+              "phase": {
+                "const": "discovery"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "PLAN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^PLAN-0*[1-9][0-9]*$"
+              },
+              "phase": {
+                "const": "planning"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ARCH"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^ARCH-0*[1-9][0-9]*$"
+              },
+              "phase": {
+                "const": "architecture"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "INFRA"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^INFRA-0*[1-9][0-9]*$"
+              },
+              "phase": {
+                "const": "architecture"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "UX"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^UX-0*[1-9][0-9]*$"
+              },
+              "phase": {
+                "const": "experience"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "DESIGN"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^DESIGN-0*[1-9][0-9]*$"
+              },
+              "phase": {
+                "const": "experience"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "DATA"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^DATA-0*[1-9][0-9]*$"
+              },
+              "phase": {
+                "const": "engineering"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "STATE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^STATE-0*[1-9][0-9]*$"
+              },
+              "phase": {
+                "const": "engineering"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "API"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^API-0*[1-9][0-9]*$"
+              },
+              "phase": {
+                "const": "engineering"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "TASK"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^TASK-0*[1-9][0-9]*$"
+              },
+              "phase": {
+                "const": "implementation"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "VERIFY"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^VERIFY-0*[1-9][0-9]*$"
+              },
+              "phase": {
+                "const": "verification"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "RELEASE"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^RELEASE-0*[1-9][0-9]*$"
+              },
+              "phase": {
+                "const": "release"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "OPS"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": {
+                "pattern": "^OPS-0*[1-9][0-9]*$"
+              },
+              "phase": {
+                "const": "operations"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "approved"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "approval"
+            ],
+            "properties": {
+              "approval": {
+                "properties": {
+                  "decision": {
+                    "const": "approved"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "applicability": {
+                "const": "not-applicable"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "exceptionId"
+            ]
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "evidence"
+        },
+        "schemaVersion": {
+          "const": "0.1.0"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifactId": {
+          "$ref": "#/$defs/artifactId"
+        },
+        "checkId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifactRevision": {
+          "$ref": "#/$defs/sha256"
+        },
+        "status": {
+          "enum": [
+            "missing",
+            "pass",
+            "fail",
+            "stale",
+            "invalid",
+            "not-applicable"
+          ]
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "provider": {
+          "enum": [
+            "local-host",
+            "local-docker",
+            "manual-review"
+          ]
+        },
+        "command": {
+          "type": "string",
+          "minLength": 1
+        },
+        "exitCode": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "logPath": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "logSha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "exceptionId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "schemaVersion",
+        "id",
+        "artifactId",
+        "checkId",
+        "artifactRevision",
+        "status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "pass",
+                  "fail"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "recordedAt",
+              "provider",
+              "logPath",
+              "logSha256"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "provider"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "pass",
+                  "fail"
+                ]
+              },
+              "provider": {
+                "enum": [
+                  "local-host",
+                  "local-docker"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "command",
+              "exitCode"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "provider"
+            ],
+            "properties": {
+              "status": {
+                "const": "pass"
+              },
+              "provider": {
+                "enum": [
+                  "local-host",
+                  "local-docker"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exitCode": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "not-applicable"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "exceptionId"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
