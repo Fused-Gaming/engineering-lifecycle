@@ -1,3 +1,8 @@
+---
+title: "Lifecycle specification"
+status: draft
+---
+
 # Lifecycle specification — draft
 
 | Phase | Primary artifacts | Gate |

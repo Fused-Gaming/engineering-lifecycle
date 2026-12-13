@@ -1,3 +1,8 @@
+---
+title: "Licensing policy"
+status: pending-owner-legal-review
+---
+
 # Licensing policy (pending owner/legal review)
 
 The intended license is the unmodified PolyForm Noncommercial License 1.0.0. See LICENSE.md. Reserve commercial licensing to Fused Gaming, LLC. This is source-available, not OSI open source. Actual terms govern.

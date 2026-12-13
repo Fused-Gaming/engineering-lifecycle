@@ -1,3 +1,11 @@
+---
+title: "ADR 0001: Evaluate @h4shed/rock-hardened as a release-evidence dependency"
+status: proposed
+date: 2026-12-13
+owner: "Repository publisher (Fused Gaming, LLC)"
+roadmap: ["ELP-004", "ELP-023", "ELP-026"]
+---
+
 # ADR 0001: Evaluate @h4shed/rock-hardened as a release-evidence dependency
 
 - **Status:** Proposed
