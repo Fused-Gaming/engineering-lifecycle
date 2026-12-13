@@ -15,7 +15,7 @@ def pages(path):
     return [item for page in json.loads(gh("api",path,"--paginate","--slurp")) for item in page]
 def validate():
     issues=M["issues"]; ids={x["id"]:x for x in issues}; nums={x["number"]:x for x in issues}
-    assert len(issues)==len(ids)==len(nums)==32
+    assert len(issues)==len(ids)==len(nums)==33
     assert len(M["milestones"])==6 and len(M["labels"])==21
     labels={x["name"] for x in M["labels"]}
     assigned=set()
@@ -38,7 +38,7 @@ def validate():
         for d in deps[k]: visit(d)
         active.remove(k); seen.add(k)
     for k in ids: visit(k)
-    print("Validated 6 planned milestones, 21 labels, 32 live issue references and acyclic dependencies.")
+    print("Validated 6 planned milestones, 21 labels, 33 live issue references and acyclic dependencies.")
 def apply(project):
     gh("auth","status")
     repo=api(BASE)

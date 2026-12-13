@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "repository": "Fused-Gaming/engineering-lifecycle",
+  "mode": "manual-execution",
+  "sessionProvider": null,
+  "baseCommit": "6a6857d7e1c77aa341b66e7b0e6d3c92c8c81fba",
+  "policy": {
+    "maxParallel": 2,
+    "requireApprovedDependencies": true,
+    "requireReview": true,
+    "autoMerge": false,
+    "autoPublish": false,
+    "requirePassingLocalValidation": true,
+    "requireDockerVerification": true
+  },
+  "waves": [
+    {
+      "wave": 1,
+      "packages": ["ELP-001", "ELP-002"],
+      "note": "Run concurrently (maxParallel 2). ELP-001 is the IP and disclosure gate for ELP-027."
+    },
+    {
+      "wave": 2,
+      "packages": ["ELP-003", "ELP-027"],
+      "note": "Start after wave 1 review. ELP-003 depends on ELP-002; ELP-027 public specifications wait on ELP-001 approval."
+    }
+  ],
+  "workPackages": [
+    {
+      "id": "ELP-001",
+      "issue": 8,
+      "slot": "legal-governance",
+      "pr": 34,
+      "branch": "work/elp-001-licensing",
+      "status": "draft-review",
+      "wave": 1,
+      "dependencies": [],
+      "adds": "ELP-027 IP and disclosure gate; crawl, search and training-rights checklist; dependency and data license review. Blocking for any public specification.",
+      "approvalRequired": ["owner", "legal"]
+    },
+    {
+      "id": "ELP-002",
+      "issue": 9,
+      "slot": "architecture-specification",
+      "pr": 35,
+      "branch": "work/elp-002-lifecycle-model",
+      "status": "draft-review",
+      "wave": 1,
+      "dependencies": [],
+      "adds": "ELP-027 profile as optional overlay on the nine phases and twelve baseline artifacts; applicability and approved non-applicability rules."
+    },
+    {
+      "id": "ELP-003",
+      "issue": 10,
+      "slot": "schema-engineering",
+      "pr": 36,
+      "branch": "work/elp-003-schemas",
+      "status": "draft-review",
+      "wave": 2,
+      "dependencies": ["ELP-002"],
+      "adds": "Versioned agent-readiness contract schema, stable diagnostic codes, positive and negative fixtures."
+    },
+    {
+      "id": "ELP-027",
+      "issue": 37,
+      "slot": "agent-readiness-profile",
+      "pr": 38,
+      "branch": "docs/elp-agent-readiness-profile",
+      "status": "draft-review",
+      "wave": 2,
+      "dependencies": ["ELP-001"],
+      "adds": "Roadmap, planning manifest, delegation and discovery inventory template. No runtime or package work. Public specifications wait on ELP-001 approval."
+    },
+    {
+      "id": "ELP-004",
+      "issue": 11,
+      "slot": "runtime-ci",
+      "status": "blocked",
+      "wave": null,
+      "dependencies": ["ELP-001", "ELP-003"]
+    }
+  ],
+  "notDispatched": [
+    {
+      "id": "ELP-027-implementation",
+      "issue": 37,
+      "reason": "Adapters, crawl or browser checks and retrieval evaluation are out of scope until the IP and disclosure gate is approved.",
+      "dependencies": ["ELP-001", "ELP-014", "ELP-020", "ELP-021"]
+    }
+  ],
+  "next": "Owner reviews the four draft PRs. Wave 1 (ELP-001, ELP-002) may proceed on their branches with local validation evidence. ELP-003 starts after ELP-002 review. No lane changes issue state, merges, or publishes."
+}
