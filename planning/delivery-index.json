@@ -1,0 +1,754 @@
+{
+  "schemaVersion": "0.1.0-draft",
+  "snapshotDate": "2026-12-13",
+  "repository": "Fused-Gaming/engineering-lifecycle",
+  "baselineCommit": "6a6857d7e1c77aa341b66e7b0e6d3c92c8c81fba",
+  "projectNumber": 12,
+  "projectFieldsVerified": false,
+  "dispatchAuthorized": false,
+  "notes": [
+    "Derived read-only snapshot, not a replacement for planning/backlog.json.",
+    "All listed issues were open at capture; dependency waves are topological ranks, not execution authorization or sprint assignments.",
+    "ELP-027 numeric references normalized to stable ELP IDs; coordination references excluded from hard dependencies.",
+    "Forecast dates copied from issue descriptions, not native Project fields.",
+    "Owner/legal, source-disclosure, verification and publication gates remain mandatory."
+  ],
+  "reviewQueue": [
+    {
+      "pr": 34,
+      "issue": 8,
+      "action": "Owner/legal license and source disclosure review"
+    },
+    {
+      "pr": 35,
+      "issue": 9,
+      "action": "Review normative lifecycle model in parallel, subject to disclosure approval"
+    },
+    {
+      "pr": 51,
+      "issue": 42,
+      "action": "Reconcile live backlog and IP prerequisites; coordinate overlapping PRs"
+    },
+    {
+      "pr": 36,
+      "issue": 10,
+      "action": "Review stacked schemas after PR 35 acceptance"
+    },
+    {
+      "pr": 40,
+      "issue": 23,
+      "action": "Review downstream package contract, no reverse dependency"
+    },
+    {
+      "pr": 39,
+      "issue": 37,
+      "action": "Reconcile stacked planning corrections into PR 38 against accepted PR 51"
+    },
+    {
+      "pr": 38,
+      "issue": 37,
+      "action": "Review optional agent-readiness profile after reconciliation; no runtime dispatch"
+    },
+    {
+      "pr": 52,
+      "issue": 27,
+      "action": "Keep as draft; skills-only preview, no distribution"
+    },
+    {
+      "pr": 41,
+      "issue": null,
+      "action": "Hold; broad diff and reverse dependency require scope, rights and architecture review"
+    }
+  ],
+  "workPackages": [
+    {
+      "id": "ELP-001",
+      "issue": 8,
+      "title": "License and first-party integration policy",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/8",
+      "priority": "P0",
+      "dependencies": [],
+      "estimatedStart": "2026-12-14",
+      "estimatedTarget": "2026-12-18",
+      "dependencyWave": 1,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-002",
+      "issue": 9,
+      "title": "Define lifecycle model and artifact taxonomy",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/9",
+      "priority": "P0",
+      "dependencies": [],
+      "estimatedStart": "2026-12-14",
+      "estimatedTarget": "2026-12-18",
+      "dependencyWave": 1,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-003",
+      "issue": 10,
+      "title": "Create versioned manifest and metadata schemas",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/10",
+      "priority": "P0",
+      "dependencies": [
+        "ELP-002"
+      ],
+      "estimatedStart": "2026-12-21",
+      "estimatedTarget": "2026-12-23",
+      "dependencyWave": 2,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-028",
+      "issue": 43,
+      "title": "IP inventory, ownership and source disclosure boundary",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/43",
+      "priority": "P0",
+      "dependencies": [
+        "ELP-001"
+      ],
+      "estimatedStart": "2026-12-21",
+      "estimatedTarget": "2026-12-23",
+      "dependencyWave": 2,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-029",
+      "issue": 44,
+      "title": "Design protected build and package export policy",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/44",
+      "priority": "P0",
+      "dependencies": [
+        "ELP-028"
+      ],
+      "estimatedStart": "2027-01-04",
+      "estimatedTarget": "2027-01-08",
+      "dependencyWave": 3,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-004",
+      "issue": 11,
+      "title": "Initialize package, CLI, CI and governance",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/11",
+      "priority": "P0",
+      "dependencies": [
+        "ELP-001",
+        "ELP-003",
+        "ELP-028",
+        "ELP-029"
+      ],
+      "estimatedStart": "2027-01-11",
+      "estimatedTarget": "2027-01-15",
+      "dependencyWave": 4,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-005",
+      "issue": 12,
+      "title": "Discovery, planning and architecture packs",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/12",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-003",
+        "ELP-004"
+      ],
+      "estimatedStart": "2027-01-18",
+      "estimatedTarget": "2027-01-29",
+      "dependencyWave": 5,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-006",
+      "issue": 13,
+      "title": "UX, accessibility and design contracts",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/13",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-003",
+        "ELP-004"
+      ],
+      "estimatedStart": "2027-01-18",
+      "estimatedTarget": "2027-01-29",
+      "dependencyWave": 5,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-007",
+      "issue": 14,
+      "title": "Data, storage, API and state contracts",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/14",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-003",
+        "ELP-004"
+      ],
+      "estimatedStart": "2027-01-18",
+      "estimatedTarget": "2027-01-29",
+      "dependencyWave": 5,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-030",
+      "issue": 45,
+      "title": "Implement and verify selective JavaScript obfuscation",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/45",
+      "priority": "P0",
+      "dependencies": [
+        "ELP-029",
+        "ELP-004"
+      ],
+      "estimatedStart": "2027-01-18",
+      "estimatedTarget": "2027-02-05",
+      "dependencyWave": 5,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-008",
+      "issue": 15,
+      "title": "Quality, release and operations packs",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/15",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-003",
+        "ELP-004"
+      ],
+      "estimatedStart": "2027-02-01",
+      "estimatedTarget": "2027-02-05",
+      "dependencyWave": 5,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-031",
+      "issue": 46,
+      "title": "Cryptographic integrity, signatures and key management",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/46",
+      "priority": "P0",
+      "dependencies": [
+        "ELP-028",
+        "ELP-004"
+      ],
+      "estimatedStart": "2027-02-08",
+      "estimatedTarget": "2027-02-26",
+      "dependencyWave": 5,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-009",
+      "issue": 16,
+      "title": "Diagram registry and renderer adapters",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/16",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-005",
+        "ELP-006",
+        "ELP-007",
+        "ELP-008"
+      ],
+      "estimatedStart": "2027-02-08",
+      "estimatedTarget": "2027-02-12",
+      "dependencyWave": 6,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-032",
+      "issue": 47,
+      "title": "Ownership fingerprinting, copyright marking and provenance registry",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/47",
+      "priority": "P0",
+      "dependencies": [
+        "ELP-028",
+        "ELP-030",
+        "ELP-031"
+      ],
+      "estimatedStart": "2027-03-22",
+      "estimatedTarget": "2027-04-09",
+      "dependencyWave": 6,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-010",
+      "issue": 17,
+      "title": "Artifact inventory and dependency graph",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/17",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-003",
+        "ELP-009"
+      ],
+      "estimatedStart": "2027-02-15",
+      "estimatedTarget": "2027-02-19",
+      "dependencyWave": 7,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-034",
+      "issue": 49,
+      "title": "Infringement discovery, evidence preservation and response procedure",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/49",
+      "priority": "P0",
+      "dependencies": [
+        "ELP-032"
+      ],
+      "estimatedStart": "2027-05-03",
+      "estimatedTarget": "2027-05-21",
+      "dependencyWave": 7,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-011",
+      "issue": 18,
+      "title": "Contract validation and evidence integrity",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/18",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-010"
+      ],
+      "estimatedStart": "2027-02-22",
+      "estimatedTarget": "2027-02-26",
+      "dependencyWave": 8,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-012",
+      "issue": 19,
+      "title": "Readiness gates and exception policy",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/19",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-011"
+      ],
+      "estimatedStart": "2027-03-01",
+      "estimatedTarget": "2027-03-05",
+      "dependencyWave": 9,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-013",
+      "issue": 20,
+      "title": "Traceability and drift detection",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/20",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-010",
+        "ELP-011"
+      ],
+      "estimatedStart": "2027-03-01",
+      "estimatedTarget": "2027-03-05",
+      "dependencyWave": 9,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-014",
+      "issue": 21,
+      "title": "Regression and security harness",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/21",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-011",
+        "ELP-012",
+        "ELP-013"
+      ],
+      "estimatedStart": "2027-03-08",
+      "estimatedTarget": "2027-03-19",
+      "dependencyWave": 10,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-016",
+      "issue": 23,
+      "title": "Public SDK and versioned API",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/23",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-012",
+        "ELP-013"
+      ],
+      "estimatedStart": "2027-03-22",
+      "estimatedTarget": "2027-04-02",
+      "dependencyWave": 10,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-015",
+      "issue": 22,
+      "title": "Production CLI commands",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/22",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-012",
+        "ELP-013",
+        "ELP-014"
+      ],
+      "estimatedStart": "2027-03-22",
+      "estimatedTarget": "2027-04-02",
+      "dependencyWave": 11,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-033",
+      "issue": 48,
+      "title": "Commercial entitlement verification and downstream distribution controls",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/48",
+      "priority": "P0",
+      "dependencies": [
+        "ELP-001",
+        "ELP-031",
+        "ELP-016"
+      ],
+      "estimatedStart": "2027-05-03",
+      "estimatedTarget": "2027-05-21",
+      "dependencyWave": 11,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-017",
+      "issue": 24,
+      "title": "GitHub planning adapter",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/24",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-015",
+        "ELP-016"
+      ],
+      "estimatedStart": "2027-04-05",
+      "estimatedTarget": "2027-04-23",
+      "dependencyWave": 12,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-018",
+      "issue": 25,
+      "title": "Project profiles and incremental adoption",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/25",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-015",
+        "ELP-016"
+      ],
+      "estimatedStart": "2027-04-05",
+      "estimatedTarget": "2027-04-16",
+      "dependencyWave": 12,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-020",
+      "issue": 27,
+      "title": "MCP tool server and portable skills",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/27",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-015",
+        "ELP-016"
+      ],
+      "estimatedStart": "2027-05-03",
+      "estimatedTarget": "2027-05-14",
+      "dependencyWave": 12,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-019",
+      "issue": 26,
+      "title": "Swarq integration adapter",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/26",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-016",
+        "ELP-017",
+        "ELP-018"
+      ],
+      "estimatedStart": "2027-05-03",
+      "estimatedTarget": "2027-05-14",
+      "dependencyWave": 13,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-021",
+      "issue": 28,
+      "title": "Agent handoff and performance evidence",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/28",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-019",
+        "ELP-020"
+      ],
+      "estimatedStart": "2027-05-17",
+      "estimatedTarget": "2027-05-28",
+      "dependencyWave": 14,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-022",
+      "issue": 29,
+      "title": "End-to-end demonstration projects",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/29",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-019",
+        "ELP-020",
+        "ELP-021"
+      ],
+      "estimatedStart": "2027-05-31",
+      "estimatedTarget": "2027-06-18",
+      "dependencyWave": 15,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-027",
+      "issue": 37,
+      "title": "Agent readiness engineering profile, discovery and verification gates",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/37",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-001",
+        "ELP-006",
+        "ELP-007",
+        "ELP-012",
+        "ELP-014",
+        "ELP-020",
+        "ELP-021"
+      ],
+      "estimatedStart": "2027-05-31",
+      "estimatedTarget": "2027-06-25",
+      "dependencyWave": 15,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-023",
+      "issue": 30,
+      "title": "Release hardening and supply-chain integrity",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/30",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-014",
+        "ELP-022"
+      ],
+      "estimatedStart": "2027-06-28",
+      "estimatedTarget": "2027-07-09",
+      "dependencyWave": 16,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-024",
+      "issue": 31,
+      "title": "Documentation and migration guide",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/31",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-015",
+        "ELP-016",
+        "ELP-022"
+      ],
+      "estimatedStart": "2027-06-28",
+      "estimatedTarget": "2027-07-09",
+      "dependencyWave": 16,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-025",
+      "issue": 32,
+      "title": "Commercial licensing and distribution approval",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/32",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-001",
+        "ELP-023"
+      ],
+      "estimatedStart": "2027-07-12",
+      "estimatedTarget": "2027-07-16",
+      "dependencyWave": 17,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-035",
+      "issue": 50,
+      "title": "Protected package release and licensing assurance gate",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/50",
+      "priority": "P0",
+      "dependencies": [
+        "ELP-030",
+        "ELP-031",
+        "ELP-032",
+        "ELP-033",
+        "ELP-034",
+        "ELP-023",
+        "ELP-025"
+      ],
+      "estimatedStart": "2027-07-19",
+      "estimatedTarget": "2027-07-23",
+      "dependencyWave": 18,
+      "kind": "work-package",
+      "state": "open"
+    },
+    {
+      "id": "ELP-026",
+      "issue": 33,
+      "title": "Stable release acceptance and rollout",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/33",
+      "priority": "P1",
+      "dependencies": [
+        "ELP-023",
+        "ELP-024",
+        "ELP-025",
+        "ELP-035"
+      ],
+      "estimatedStart": "2027-07-26",
+      "estimatedTarget": "2027-07-30",
+      "dependencyWave": 19,
+      "kind": "work-package",
+      "state": "open"
+    }
+  ],
+  "governance": [
+    {
+      "id": "BOOTSTRAP",
+      "issue": 1,
+      "title": "Bootstrap file",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/1",
+      "priority": null,
+      "dependencies": [],
+      "estimatedStart": "2026-12-14",
+      "estimatedTarget": "2026-12-23",
+      "dependencyWave": 1,
+      "kind": "bootstrap",
+      "state": "open"
+    },
+    {
+      "id": "EPIC-01",
+      "issue": 2,
+      "title": "Foundation & governance",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/2",
+      "priority": "P0",
+      "dependencies": [],
+      "estimatedStart": "2026-12-14",
+      "estimatedTarget": "2027-01-15",
+      "dependencyWave": 1,
+      "kind": "epic",
+      "state": "open"
+    },
+    {
+      "id": "EPIC-02",
+      "issue": 3,
+      "title": "Templates & diagram toolchain",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/3",
+      "priority": "P0",
+      "dependencies": [
+        "EPIC-01"
+      ],
+      "estimatedStart": "2027-01-18",
+      "estimatedTarget": "2027-02-12",
+      "dependencyWave": 2,
+      "kind": "epic",
+      "state": "open"
+    },
+    {
+      "id": "EPIC-03",
+      "issue": 4,
+      "title": "Validation & traceability engine",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/4",
+      "priority": "P0",
+      "dependencies": [
+        "EPIC-02"
+      ],
+      "estimatedStart": "2027-01-18",
+      "estimatedTarget": "2027-03-19",
+      "dependencyWave": 3,
+      "kind": "epic",
+      "state": "open"
+    },
+    {
+      "id": "EPIC-04",
+      "issue": 5,
+      "title": "CLI, SDK & project orchestration",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/5",
+      "priority": "P0",
+      "dependencies": [
+        "EPIC-03"
+      ],
+      "estimatedStart": "2027-03-22",
+      "estimatedTarget": "2027-04-30",
+      "dependencyWave": 4,
+      "kind": "epic",
+      "state": "open"
+    },
+    {
+      "id": "EPIC-05",
+      "issue": 6,
+      "title": "Swarq, MCP & agent interoperability",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/6",
+      "priority": "P0",
+      "dependencies": [
+        "EPIC-04"
+      ],
+      "estimatedStart": "2027-05-03",
+      "estimatedTarget": "2027-06-25",
+      "dependencyWave": 5,
+      "kind": "epic",
+      "state": "open"
+    },
+    {
+      "id": "EPIC-06",
+      "issue": 7,
+      "title": "Production release & commercial readiness",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/7",
+      "priority": "P0",
+      "dependencies": [
+        "EPIC-05"
+      ],
+      "estimatedStart": "2027-06-28",
+      "estimatedTarget": "2027-07-30",
+      "dependencyWave": 6,
+      "kind": "epic",
+      "state": "open"
+    },
+    {
+      "id": "EPIC-07",
+      "issue": 42,
+      "title": "Intellectual property protection, cryptographic integrity and license assurance",
+      "url": "https://github.com/Fused-Gaming/engineering-lifecycle/issues/42",
+      "priority": "P0",
+      "dependencies": [
+        "ELP-001"
+      ],
+      "estimatedStart": "2026-12-21",
+      "estimatedTarget": "2027-07-23",
+      "dependencyWave": 2,
+      "kind": "epic",
+      "state": "open"
+    }
+  ]
+}
