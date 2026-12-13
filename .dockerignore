@@ -5,5 +5,10 @@
 !scripts/
 !scripts/sync-planning.py
 !scripts/validate-local.py
+!scripts/check-frontmatter.py
+!docs/
+!docs/**
+!schemas/
+!schemas/**
 !.github/
 !.github/**

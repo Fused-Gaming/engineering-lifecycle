@@ -3,7 +3,9 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY package.json ./
 COPY planning/backlog.json planning/backlog.json
-COPY scripts/sync-planning.py scripts/validate-local.py scripts/
+COPY scripts/sync-planning.py scripts/validate-local.py scripts/check-frontmatter.py scripts/
+COPY docs/ docs/
+COPY schemas/ schemas/
 COPY .github/ .github/
 USER 65534:65534
-CMD ["python3", "scripts/validate-local.py"]
+CMD ["sh", "-c", "python3 scripts/validate-local.py && python3 scripts/check-frontmatter.py"]
