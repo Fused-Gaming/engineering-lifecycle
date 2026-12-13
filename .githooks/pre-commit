@@ -1,0 +1,7 @@
+#!/bin/sh
+# Blocks a commit that stages a credential-shaped string. Installed by swarq init-workspace.
+if [ -x node_modules/.bin/swarq ]; then exec node_modules/.bin/swarq check-secrets --staged; fi
+if command -v swarq >/dev/null 2>&1; then exec swarq check-secrets --staged; fi
+echo "swarq check-secrets: the swarq CLI is not installed, so this commit is blocked." >&2
+echo "Install it with: npm install --save-dev @h4shed/swarq (see docs/getting-started/new-workspace.md)." >&2
+exit 1
