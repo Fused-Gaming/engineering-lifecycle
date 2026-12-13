@@ -1,3 +1,8 @@
+---
+title: "Local validation policy"
+status: current
+---
+
 # Local validation policy
 
 GitHub Actions is not an approved execution or verification provider for ELP. Do not add workflows, rerun Actions jobs or rely on their status as release evidence. Use isolated local checkouts, host checks for fast feedback, and Docker for reproducible verification. The repository owner must separately disable repository Actions and any organization-managed/default CodeQL setup in GitHub settings; removing a workflow file does not disable those features.

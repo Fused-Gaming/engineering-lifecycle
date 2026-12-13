@@ -1,0 +1,12 @@
+{
+  "changelogPath": "CHANGELOG.md",
+  "unreleasedHeading": "Unreleased",
+  "outputDir": "release-artifacts",
+  "brand": {
+    "name": "engineering-lifecycle",
+    "tagline": "Release Notes"
+  },
+  "git": {
+    "defaultBaseRef": "origin/main"
+  }
+}

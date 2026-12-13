@@ -1,3 +1,8 @@
+---
+title: "Integration boundary"
+status: proposed
+---
+
 # Integration boundary — proposed
 
 ELP owns phase definitions, artifact schemas, templates, dependency graphs, traceability, gate evaluation and evidence reports. Swarq owns agent assignment, scheduling, slots, repository synchronization and merge execution. ELP must not import Swarq.

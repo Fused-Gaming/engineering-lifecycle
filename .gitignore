@@ -5,3 +5,9 @@ coverage/
 .env.*
 !.env.example
 __pycache__/
+
+# Credentials. Keep tokens in environment secrets, never in the repository.
+*.pat
+*.token
+.netrc
+.secrets/
