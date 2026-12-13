@@ -15,8 +15,10 @@ def pages(path):
     return [item for page in json.loads(gh("api",path,"--paginate","--slurp")) for item in page]
 def validate():
     issues=M["issues"]; ids={x["id"]:x for x in issues}; nums={x["number"]:x for x in issues}
-    assert len(issues)==len(ids)==len(nums)==32
-    assert len(M["milestones"])==6 and len(M["labels"])==21
+    assert issues and len(issues)==len(ids)==len(nums)
+    assert M["milestones"] and M["labels"]
+    assert len({m["title"] for m in M["milestones"]})==len(M["milestones"])
+    assert len({l["name"] for l in M["labels"]})==len(M["labels"])
     labels={x["name"] for x in M["labels"]}
     assigned=set()
     for ms in M["milestones"]:
@@ -25,6 +27,15 @@ def validate():
             assigned.add(n)
     assert assigned==set(nums)
     for x in issues: assert set(x["plannedLabels"])<=labels
+    parents={n:nums[n].get("parent",m["parent"]) for m in M["milestones"] for n in m["children"]}
+    for child,parent in parents.items():
+        assert parent in nums and nums[parent]["id"].startswith("EPIC-"), child
+        chain={child}
+        while parent in parents:
+            assert parent not in chain, child
+            chain.add(parent)
+            parent=parents[parent]
+        assert parent not in chain, child
     deps={}
     for x in issues:
         match=re.search(r"^Dependencies: (.*)$",x["body"],re.M)
@@ -38,7 +49,7 @@ def validate():
         for d in deps[k]: visit(d)
         active.remove(k); seen.add(k)
     for k in ids: visit(k)
-    print("Validated 6 planned milestones, 21 labels, 32 live issue references and acyclic dependencies.")
+    print(f"Validated {len(M['milestones'])} planned milestones, {len(labels)} labels, {len(issues)} issue references and acyclic dependencies.")
 def apply(project):
     gh("auth","status")
     repo=api(BASE)
@@ -60,9 +71,12 @@ def apply(project):
                 raise RuntimeError("Conflicting milestone on #"+str(n))
             api(BASE+"/issues/"+str(n),"PATCH",{"milestone":milestones[t]})
             api(BASE+"/issues/"+str(n)+"/labels","POST",{"labels":bynum[n]["plannedLabels"]})
-        endpoint=BASE+"/issues/"+str(m["parent"])+"/sub_issues"
-        linked={x["id"] for x in pages(endpoint+"?per_page=100")}
+    # Milestone membership and parent hierarchy are independent.
+    for m in M["milestones"]:
         for n in m["children"]:
+            parent=bynum[n].get("parent",m["parent"])
+            endpoint=BASE+"/issues/"+str(parent)+"/sub_issues"
+            linked={x["id"] for x in pages(endpoint+"?per_page=100")}
             if current[n]["id"] not in linked: api(endpoint,"POST",{"sub_issue_id":current[n]["id"]})
     if project:
         owner,name=R.split("/")

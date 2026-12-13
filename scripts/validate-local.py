@@ -56,6 +56,18 @@ class LocalValidation(unittest.TestCase):
         with self.assertRaises(AssertionError):
             sync.validate()
 
+    def test_invalid_parent(self):
+        child = next(x for x in sync.M["issues"] if x.get("parent"))
+        child["parent"] = child["number"]
+        with self.assertRaises(AssertionError):
+            sync.validate()
+
+    def test_parent_cycle(self):
+        epic = next(x for x in sync.M["issues"] if x["id"] == "EPIC-07")
+        epic["parent"] = epic["number"]
+        with self.assertRaises(AssertionError):
+            sync.validate()
+
     def test_publication_protection(self):
         package = json.loads((ROOT / "package.json").read_text())
         self.assertIs(package.get("private"), True)

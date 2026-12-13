@@ -10,6 +10,8 @@ Parent: #2
 - #9 — [ELP-002] Define lifecycle model and artifact taxonomy
 - #10 — [ELP-003] Create versioned manifest and metadata schemas
 - #11 — [ELP-004] Initialize package, CLI, CI and governance
+- #43 — [ELP-028] IP inventory, ownership and source disclosure boundary
+- #44 — [ELP-029] Design protected build and package export policy
 
 ## v0.2.0 — Templates & diagram toolchain
 
@@ -30,6 +32,8 @@ Parent: #4
 - #19 — [ELP-012] Readiness gates and exception policy
 - #20 — [ELP-013] Traceability and drift detection
 - #21 — [ELP-014] Regression and security harness
+- #45 — [ELP-030] Implement and verify selective JavaScript obfuscation
+- #46 — [ELP-031] Cryptographic integrity, signatures and key management
 
 ## v0.4.0 — CLI, SDK & project orchestration
 
@@ -39,6 +43,7 @@ Parent: #5
 - #23 — [ELP-016] Public SDK and versioned API
 - #24 — [ELP-017] GitHub planning adapter
 - #25 — [ELP-018] Project profiles and incremental adoption
+- #47 — [ELP-032] Ownership fingerprinting, copyright marking and provenance registry
 
 ## v0.5.0 — Swarq, MCP & agent interoperability
 
@@ -48,6 +53,9 @@ Parent: #6
 - #27 — [ELP-020] MCP tool server and portable skills
 - #28 — [ELP-021] Agent handoff and performance evidence
 - #29 — [ELP-022] End-to-end demonstration projects
+- #37 — [ELP-027] Agent readiness engineering profile, discovery and verification gates
+- #48 — [ELP-033] Commercial entitlement verification and downstream distribution controls
+- #49 — [ELP-034] Infringement discovery, evidence preservation and response procedure
 
 ## v1.0.0 — Production release & commercial readiness
 
@@ -57,3 +65,9 @@ Parent: #7
 - #31 — [ELP-024] Documentation and migration guide
 - #32 — [ELP-025] Commercial licensing and distribution approval
 - #33 — [ELP-026] Stable release acceptance and rollout
+- #42 — [EPIC-07] Intellectual property protection, cryptographic integrity and license assurance
+- #50 — [ELP-035] Protected package release and licensing assurance gate
+
+## Cross-milestone IP protection epic
+
+EPIC-07 (#42) tracks ELP-028 through ELP-035. Source classification and protected build design (#43–#44) block ELP-004; protected package and licensing assurance (#50) blocks ELP-026. External distribution at any version requires applicable protection and licensing approvals. Native sub-issues and Project #12 require authenticated administrative reconciliation.
