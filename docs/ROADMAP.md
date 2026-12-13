@@ -48,6 +48,7 @@ Parent: #6
 - #27 — [ELP-020] MCP tool server and portable skills
 - #28 — [ELP-021] Agent handoff and performance evidence
 - #29 — [ELP-022] End-to-end demonstration projects
+- #37 — [ELP-027] Agent readiness engineering profile, discovery and verification gates (proposed; IP/disclosure approval required before separate implementation)
 
 ## v1.0.0 — Production release & commercial readiness
 
