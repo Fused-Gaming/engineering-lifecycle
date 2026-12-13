@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Fused-Gaming/engineering-lifecycle/schemas/frontmatter/doc.schema.json",
+  "title": "ELP documentation front matter",
+  "description": "Front matter for Markdown files under docs/ (excluding docs/adr/ and docs/project/). Front matter carries metadata only; work items are referenced by ELP-### ID and are never restated here.",
+  "type": "object",
+  "required": ["title", "status"],
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "planning", "proposed", "current", "pending-owner-legal-review", "superseded"]
+    }
+  }
+}
