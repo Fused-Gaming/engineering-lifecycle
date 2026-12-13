@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "markdown-studio",
+  "version": "0.1.0",
+  "description": "Turn rough notes, code, and engineering decisions into polished Markdown, diagrams, lifecycle documents, and shareable technical articles.",
+  "author": {
+    "name": "Fused Gaming, LLC"
+  },
+  "repository": "https://github.com/Fused-Gaming/engineering-lifecycle",
+  "keywords": [
+    "markdown",
+    "mermaid",
+    "engineering",
+    "documentation",
+    "publishing"
+  ]
+}
