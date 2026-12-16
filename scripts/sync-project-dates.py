@@ -8,6 +8,8 @@ start-date iteration; epics and bootstrap get dates only.
 import argparse
 import datetime as dt
 import json
+import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -42,9 +44,10 @@ QUERY = '''query($owner:String!, $number:Int!, $cursor:String) {
 
 def gh(*args):
     try:
-        result = subprocess.run(['gh', *args], text=True, capture_output=True, check=True)
+        result = subprocess.run(['gh', *args], text=True, capture_output=True, check=True,
+                                timeout=60, env={**os.environ, 'GH_HOST': 'github.com', 'GH_PROMPT_DISABLED': '1'})
         return json.loads(result.stdout)
-    except (OSError, subprocess.CalledProcessError, ValueError):
+    except (OSError, subprocess.SubprocessError, ValueError):
         raise SyncError('GitHub CLI request failed; check authentication and permissions') from None
 
 
@@ -137,15 +140,31 @@ def plan(issues, p, items, a):
     return plans
 
 
+def issue_snapshot():
+    return sorted(gh('issue','list','--repo',REPO,'--state','open','--limit','1000','--json','number,title,body'),
+                  key=lambda issue: issue['number'])
+
+
+def approval_digest(issues, p, items, a):
+    """Bind approval to the target, exact remote snapshot and selected options."""
+    payload = dict(repository=REPO, project=NUMBER, issues=issues, board=p, items=items,
+                   start=a.start_field, target=a.target_field, iteration=a.iteration_field,
+                   overwrite=a.overwrite)
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
 def main():
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument('--apply', action='store_true')
+    a.add_argument('--approve-plan', help='Exact SHA-256 printed by a separately reviewed dry run')
     a.add_argument('--overwrite', action='store_true', help='Replace conflicting existing dates/iterations')
     a.add_argument('--start-field', default='Start date')
     a.add_argument('--target-field', default='Target date')
     a.add_argument('--iteration-field', default='Sprint')
     a = a.parse_args()
-    issues = gh('issue','list','--repo',REPO,'--state','open','--limit','1000','--json','number,title,body')
+    if a.apply != bool(a.approve_plan):
+        raise SyncError('--apply requires --approve-plan from a reviewed dry run; use both or neither')
+    issues = issue_snapshot()
     p, items = project()
     plans = plan(issues, p, items, a)
     print(f"Project {NUMBER}: {len(issues)} open issues")
@@ -153,8 +172,14 @@ def main():
         start,end = parse_issue(issue)
         print(f"#{issue['number']:02d} {start} -> {end}: {len(changes)} field change(s)" + ('; add to board' if not item else ''))
     print(f"Plan: {sum(i is None for _,i,_ in plans)} items to add; {sum(len(c) for _,_,c in plans)} field writes")
+    digest = approval_digest(issues, p, items, a)
+    print(f'Plan SHA-256: {digest}')
     if not a.apply:
         print('DRY RUN: no changes made'); return
+    if a.approve_plan != digest:
+        raise SyncError('Approved plan no longer matches; review a fresh dry run')
+    if issue_snapshot() != issues:
+        raise SyncError('Issue estimates changed since preflight; review a fresh dry run')
     # GitHub has no field compare-and-set. Recheck immediately before writes, and run in a quiet period.
     if project() != (p, items): raise SyncError('Project changed since preflight; re-run dry run')
     for issue,item,changes in plans:
@@ -163,10 +188,12 @@ def main():
         for fid,kind,value in changes:
             # gh item-edit has no guaranteed JSON output. Suppress raw API errors and secrets.
             try:
-                subprocess.run(['gh','project','item-edit','--id',item['id'],'--project-id',p['id'],'--field-id',fid,'--'+kind,value],text=True,capture_output=True,check=True)
-            except (OSError,subprocess.CalledProcessError):
+                subprocess.run(['gh','project','item-edit','--id',item['id'],'--project-id',p['id'],'--field-id',fid,'--'+kind,value],text=True,capture_output=True,check=True,timeout=60,
+                               env={**os.environ, 'GH_HOST': 'github.com', 'GH_PROMPT_DISABLED': '1'})
+            except (OSError,subprocess.SubprocessError):
                 raise SyncError('Field write failed; partial writes may exist. Re-run dry run.') from None
     verified, verified_items = project()
+    if issue_snapshot() != issues: raise SyncError('Issues changed during synchronization; review partial writes')
     if verified['id'] != p['id']: raise SyncError('Project changed during synchronization')
     remaining = plan(issues, verified, verified_items, a)
     if any(item is None or changes for _,item,changes in remaining):

@@ -32,6 +32,11 @@ VALUES = [('S','date','2026-12-14'),('T','date','2026-12-18'),('I','iterationId'
 ARGS = argparse.Namespace(start_field='Start date', target_field='Target date', iteration_field='Sprint', overwrite=False)
 
 
+def apply_args(before, issues=None):
+    digest = sync.approval_digest(issues or [issue()], *before, ARGS)
+    return ['sync', '--apply', '--approve-plan', digest]
+
+
 class PlanTests(unittest.TestCase):
     def test_missing_item(self):
         result = sync.plan([issue()], board(), [], ARGS)
@@ -80,7 +85,7 @@ class PlanTests(unittest.TestCase):
     def test_apply_and_read_back(self):
         before = (board(), [item()])
         after = (board(), [item(values=VALUES)])
-        with patch('sys.argv',['sync','--apply']), patch.object(sync,'gh',return_value=[issue()]), patch.object(sync,'project',side_effect=[before,before,after]), patch.object(sync.subprocess,'run') as run:
+        with patch('sys.argv',apply_args(before)), patch.object(sync,'gh',return_value=[issue()]), patch.object(sync,'project',side_effect=[before,before,after]), patch.object(sync.subprocess,'run') as run:
             sync.main()
             self.assertEqual(run.call_count,3)
             for call in run.call_args_list:
@@ -88,16 +93,49 @@ class PlanTests(unittest.TestCase):
 
     def test_changed_preflight_prevents_writes(self):
         before = (board(),[item()]); after = (board(),[item(values=VALUES)])
-        with patch('sys.argv',['sync','--apply']), patch.object(sync,'gh',return_value=[issue()]), patch.object(sync,'project',side_effect=[before,after]), patch.object(sync.subprocess,'run') as run:
+        with patch('sys.argv',apply_args(before)), patch.object(sync,'gh',return_value=[issue()]), patch.object(sync,'project',side_effect=[before,after]), patch.object(sync.subprocess,'run') as run:
             with self.assertRaisesRegex(sync.SyncError,'changed since preflight'):
                 sync.main()
             run.assert_not_called()
 
     def test_read_back_mismatch(self):
         before = (board(),[item()])
-        with patch('sys.argv',['sync','--apply']), patch.object(sync,'gh',return_value=[issue()]), patch.object(sync,'project',side_effect=[before,before,before]), patch.object(sync.subprocess,'run'):
+        with patch('sys.argv',apply_args(before)), patch.object(sync,'gh',return_value=[issue()]), patch.object(sync,'project',side_effect=[before,before,before]), patch.object(sync.subprocess,'run'):
             with self.assertRaisesRegex(sync.SyncError,'Read-back mismatch'):
                 sync.main()
+
+    def test_apply_without_approval_rejected(self):
+        with patch('sys.argv',['sync','--apply']), patch.object(sync,'gh') as gh:
+            with self.assertRaisesRegex(sync.SyncError,'requires --approve-plan'):
+                sync.main()
+            gh.assert_not_called()
+
+    def test_wrong_digest_prevents_writes(self):
+        before = (board(),[item()])
+        with patch('sys.argv',['sync','--apply','--approve-plan','wrong']), patch.object(sync,'gh',return_value=[issue()]), patch.object(sync,'project',return_value=before), patch.object(sync.subprocess,'run') as run:
+            with self.assertRaisesRegex(sync.SyncError,'Approved plan no longer matches'):
+                sync.main()
+            run.assert_not_called()
+
+    def test_changed_issues_prevents_writes(self):
+        before = (board(),[item()])
+        with patch('sys.argv',apply_args(before)), patch.object(sync,'gh',side_effect=[[issue()],[issue(end='2026-12-19')]]), patch.object(sync,'project',return_value=before), patch.object(sync.subprocess,'run') as run:
+            with self.assertRaisesRegex(sync.SyncError,'Issue estimates changed'):
+                sync.main()
+            run.assert_not_called()
+
+    def test_digest_binds_overwrite_and_board(self):
+        before = (board(),[item()]); original = sync.approval_digest([issue()], *before, ARGS)
+        overwrite = argparse.Namespace(**{**vars(ARGS), 'overwrite': True})
+        self.assertNotEqual(original, sync.approval_digest([issue()], *before, overwrite))
+        self.assertNotEqual(original, sync.approval_digest([issue()], board(), [], ARGS))
+
+    def test_gh_fixed_host_and_timeout(self):
+        from types import SimpleNamespace
+        with patch.object(sync.subprocess,'run',return_value=SimpleNamespace(stdout='{}')) as run:
+            sync.gh('api')
+            self.assertEqual(run.call_args.kwargs['env']['GH_HOST'], 'github.com')
+            self.assertEqual(run.call_args.kwargs['timeout'],60)
 
     def test_cli_error_redacted(self):
         import subprocess
